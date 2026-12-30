@@ -17,7 +17,23 @@
 
 1. 보내기 직전에 마지막 문장을 **구간에 반영**하고 **다른 환경에 작업 넘기기 → 인계용 작업 JSON 받기**를 누릅니다. 다운로드가 완료된 최신 JSON과 원본 WAV·처음 사용한 SRT를 한 폴더에 담아 전달합니다.
 2. 받는 사람은 자신의 ZIP을 풀고 `review.html`을 엽니다. **인계받은 작업 열기**를 누르고 한 폴더의 세 파일을 Ctrl로 함께 선택합니다.
-3. 상단의 확인 수·수정 수·선택 번호가 보낸 사람의 기록과 맞는지 확인합니다. 파일이 빠졌거나 원본이 다르면 화면에 이유가 표시됩니다. **수정본 SRT**를 받았으면 처음 사용한 SRT를 요청하세요. 원본이 같으면 여러 시점의 작업 JSON도 열리므로 보낸 사람이 사용한 파일을 확인하세요.
+3. 상단의 확인 수·수정 수·선택 번호를 보낸 사람과 대조합니다. 아래 복구 표를 사용하면 어떤 파일을 다시 받아야 하는지 확인할 수 있습니다.
+
+| 화면 또는 상황 | 복구 방법 |
+|---|---|
+| WAV·SRT·JSON이 빠졌다는 안내 | 같은 폴더에서 원본 WAV와 처음 사용한 SRT, 작업 JSON을 Ctrl로 함께 선택합니다. |
+| 원음 SHA-256이 다르거나 원본 전사가 다르다는 안내 | 원본 바이트가 달라졌습니다. 재인코딩하지 않은 WAV와 고치기 전 SRT를 다시 받습니다. 두 파일이 모두 다르면 먼저 JSON이 해당 녹음의 것인지 확인합니다. |
+| 화면은 열렸는데 고친 문장이 예전 문장입니다. | 같은 원본에서 만든 이전 JSON도 열립니다. 확인 수와 위치가 같을 수 있습니다. 현재 화면에서 저장하거나 내보내기 전에 **다른 작업 열기**로 돌아가 보낸 사람이 지정한 JSON을 선택합니다. 현재 화면에서 새로 수정한 부분이 있으면 별도 JSON으로 먼저 보관합니다. |
+
+**여러 JSON이 있을 때** 보내는 사람은 파일 이름에 작업 회차를 넣고, 받은 사람이 비교할 수 있도록 파일의 SHA-256을 함께 전달합니다. 아래 명령에서 파일 이름을 실제 이름으로 바꿉니다. 보내기 직전의 JSON과 받자마자 확인한 JSON의 값이 같아야 합니다. 다시 내보낸 JSON은 내용이 같아도 키 순서나 공백이 바뀔 수 있습니다.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\review-project-current.json"
+```
+
+```bash
+sha256sum review-project-current.json
+```
 
 같은 브라우저에서 이어갈 때는 같은 HTML 경로에서 이전에 선택한 파일을 다시 엽니다. 브라우저 저장소와 별도로 작업 JSON을 보관하세요. 프리뷰 5를 사용했다면 새 폴더에 0.1.0을 풀고 백업 JSON으로 복구할 수 있습니다.
 
@@ -31,6 +47,64 @@
 ## 개발자가 소스를 찾을 때
 
 배포 ZIP의 `review.html`에 파일 열기·검토·저장 코드가 들어 있습니다. `review.py`는 전사 형식을 읽고 검토 화면을 만드는 선택형 도구입니다. 두 파일을 같은 버전에서 사용하세요. 일반 WAV·SRT 경로에서 실행 파일·빌드·모델 설치는 필요 없습니다.
+
+## 개발자용 최소 예제
+
+음원 없이 인계 동작을 확인하려면 아래 코드를 `make_handoff_demo.py`로 저장하고 Python 3으로 실행합니다. 표준 라이브러리만 씁니다. 기존 폴더를 덮어쓰지 않습니다.
+
+```text
+python make_handoff_demo.py handoff-demo
+```
+
+<details>
+<summary>예제 WAV·SRT·작업 JSON 만들기</summary>
+
+```python
+"""Create a small EviSound handoff example with silent WAV files."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import wave
+
+folder = Path(sys.argv[1] if len(sys.argv) == 2 else "handoff-demo")
+folder.mkdir()  # Keep an existing folder and its files safe.
+wrong = folder / "wrong"
+wrong.mkdir()
+
+for path, last in [(folder / "recording.wav", 0), (wrong / "recording.wav", 1)]:
+    with wave.open(str(path), "wb") as out:
+        out.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+        out.writeframes(bytes(95_998) + last.to_bytes(2, "little"))
+
+original = (
+    "1\n00:00:00,500 --> 00:00:02,000\nOpening\n\n"
+    "2\n00:00:02,000 --> 00:00:03,500\nCheck the value\n\n"
+    "3\n00:00:04,000 --> 00:00:05,500\nEnd\n\n"
+)
+(folder / "original.srt").write_bytes(original.encode("utf-8"))
+(wrong / "original.srt").write_bytes(original.replace("Opening", "Changed").encode("utf-8"))
+
+def digest(name):
+    return hashlib.sha256((folder / name).read_bytes()).hexdigest()
+
+for name, revision in [("older", "March 12"), ("current", "March 21")]:
+    project = {
+        "schema": 1, "kind": "evisound-review-project",
+        "wavSha256": digest("recording.wav"), "sourceSha256": digest("original.srt"),
+        "activeCueId": 2, "reviewed": [2],
+        "edits": [{"cueId": 2, "startMs": 2000, "endMs": 3500,
+                   "before": "Check the value", "after": revision}],
+    }
+    path = folder / f"review-project-{name}.json"
+    path.write_text(json.dumps(project, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(path.name, digest(path.name))
+```
+</details>
+
+1. 배포 ZIP의 `review.html`에서 **인계받은 작업 열기**를 누릅니다. 예제 폴더의 `recording.wav`, `original.srt`, `review-project-current.json`을 함께 선택하면 2번 문장에 `March 21`이 표시됩니다. WAV는 6초의 무음입니다.
+2. **다른 작업 열기**로 돌아간 뒤 `review-project-older.json`으로 바꿔 엽니다. `March 12`가 표시되고 상단 개수는 같습니다. 전송받은 JSON의 SHA-256을 보낸 값과 비교하면 두 파일을 구분할 수 있습니다.
+3. `review-project-current.json`을 `wrong` 폴더에 복사하고 그 폴더의 세 파일을 함께 선택하면 원본 불일치가 표시됩니다. 원래 폴더에서 두 파일만 선택하면 누락 안내가 표시됩니다. 올바른 세 파일을 다시 선택해 복구를 확인합니다.
 
 ## English quick start
 
