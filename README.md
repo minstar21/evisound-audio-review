@@ -2,9 +2,9 @@
 
 이미 받아쓴 긴 녹음에서 필요한 문장을 찾아 원음을 듣고 자막을 고칩니다. 다른 환경에 수정 내용과 확인 표시, 검토 위치를 넘길 수 있습니다. 표준 PCM16 WAV와 UTF-8 SRT는 브라우저에서 바로 엽니다.
 
-[정식 0.1.0 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.0/evisound-audio-review-0.1.0.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.0)
+[정식 0.1.1 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.1/evisound-audio-review-0.1.1.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.1)
 
-릴리스의 Assets에 있는 `evisound-audio-review-0.1.0.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
+릴리스의 Assets에 있는 `evisound-audio-review-0.1.1.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
 
 ## 처음 검토하기
 
@@ -15,17 +15,20 @@
 
 ## 검토 작업 이어받기
 
-1. 보내기 직전에 마지막 문장을 **구간에 반영**하고 **다른 환경에 작업 넘기기 → 인계용 작업 JSON 받기**를 누릅니다. 다운로드가 완료된 최신 JSON과 원본 WAV·처음 사용한 SRT를 한 폴더에 담아 전달합니다.
-2. 받는 사람은 자신의 ZIP을 풀고 `review.html`을 엽니다. **인계받은 작업 열기**를 누르고 한 폴더의 세 파일을 Ctrl로 함께 선택합니다.
-3. 상단의 확인 수·수정 수·선택 번호를 보낸 사람과 대조합니다. 아래 복구 표를 사용하면 어떤 파일을 다시 받아야 하는지 확인할 수 있습니다.
+1. 보내기 직전에 마지막 문장을 **구간에 반영**하고 **다른 환경에 작업 넘기기 → 인계용 작업 JSON 받기**를 누릅니다. 다운로드가 완료된 JSON, 화면에 표시된 SHA-256, 원본 WAV와 처음 사용한 SRT를 함께 전달합니다.
+2. 받는 사람은 자신의 ZIP을 풀고 `review.html`을 엽니다. 보낸 사람이 알려 준 SHA-256을 붙여 넣고 **인계받은 작업 열기**에서 한 폴더의 세 파일을 Ctrl로 함께 선택합니다.
+3. 화면의 SHA-256 일치 안내를 확인합니다. 같은 브라우저에서 그 뒤에 저장한 수정도 복원했다면 화면에 함께 표시됩니다. 아래 복구 표를 사용하면 어떤 파일을 다시 받아야 하는지 확인할 수 있습니다.
 
 | 화면 또는 상황 | 복구 방법 |
 |---|---|
+| 작업 JSON의 SHA-256이 다르다는 안내 | 보낸 사람이 마지막으로 내려받은 파일과 당시 표시된 값을 다시 확인합니다. 이전 JSON이나 다시 내보낸 JSON은 값이 다를 수 있습니다. |
 | WAV·SRT·JSON이 빠졌다는 안내 | 같은 폴더에서 원본 WAV와 처음 사용한 SRT, 작업 JSON을 Ctrl로 함께 선택합니다. |
 | 원음 SHA-256이 다르거나 원본 전사가 다르다는 안내 | 원본 바이트가 달라졌습니다. 재인코딩하지 않은 WAV와 고치기 전 SRT를 다시 받습니다. 두 파일이 모두 다르면 먼저 JSON이 해당 녹음의 것인지 확인합니다. |
 | 화면은 열렸는데 고친 문장이 예전 문장입니다. | 같은 원본에서 만든 이전 JSON도 열립니다. 확인 수와 위치가 같을 수 있습니다. 현재 화면에서 저장하거나 내보내기 전에 **다른 작업 열기**로 돌아가 보낸 사람이 지정한 JSON을 선택합니다. 현재 화면에서 새로 수정한 부분이 있으면 별도 JSON으로 먼저 보관합니다. |
 
-**여러 JSON이 있을 때** 보내는 사람은 파일 이름에 작업 회차를 넣고, 받은 사람이 비교할 수 있도록 파일의 SHA-256을 함께 전달합니다. 아래 명령에서 파일 이름을 실제 이름으로 바꿉니다. 보내기 직전의 JSON과 받자마자 확인한 JSON의 값이 같아야 합니다. 다시 내보낸 JSON은 내용이 같아도 키 순서나 공백이 바뀔 수 있습니다.
+**SHA-256 입력이 비어 있으면** 원본 WAV·SRT는 확인하지만, 보내는 사람이 지정한 JSON인지는 확인할 수 없습니다. SHA-256은 지정한 파일을 확인하는 값입니다. 발신자 신원과 어느 저장 시점이 업무상 최신인지는 별도로 확인하세요.
+
+Python으로 전용 화면을 만들 때는 복구 명령을 실행하기 전에 보낸 JSON의 SHA-256을 수동으로 대조합니다.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath ".\review-project-current.json"
@@ -35,7 +38,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\review-project-current.json"
 sha256sum review-project-current.json
 ```
 
-같은 브라우저에서 이어갈 때는 같은 HTML 경로에서 이전에 선택한 파일을 다시 엽니다. 브라우저 저장소와 별도로 작업 JSON을 보관하세요. 프리뷰 5를 사용했다면 새 폴더에 0.1.0을 풀고 백업 JSON으로 복구할 수 있습니다.
+같은 브라우저에서 이어갈 때는 같은 HTML 경로에서 이전에 선택한 파일을 다시 엽니다. 브라우저 저장소와 별도로 작업 JSON을 보관하세요. 프리뷰 5를 사용했다면 새 폴더에 0.1.1을 풀고 백업 JSON으로 복구할 수 있습니다.
 
 ## 지원 범위
 
@@ -102,10 +105,10 @@ for name, revision in [("older", "March 12"), ("current", "March 21")]:
 ```
 </details>
 
-1. 배포 ZIP의 `review.html`에서 **인계받은 작업 열기**를 누릅니다. 예제 폴더의 `recording.wav`, `original.srt`, `review-project-current.json`을 함께 선택하면 2번 문장에 `March 21`이 표시됩니다. WAV는 6초의 무음입니다.
-2. **다른 작업 열기**로 돌아간 뒤 `review-project-older.json`으로 바꿔 엽니다. `March 12`가 표시되고 상단 개수는 같습니다. 전송받은 JSON의 SHA-256을 보낸 값과 비교하면 두 파일을 구분할 수 있습니다.
+1. 배포 ZIP의 `review.html`을 엽니다. 예제 생성 명령이 출력한 `review-project-current.json`의 SHA-256을 붙여 넣고 예제 폴더의 `recording.wav`, `original.srt`, `review-project-current.json`을 함께 선택하면 2번 문장에 `March 21`이 표시됩니다. WAV는 6초의 무음입니다.
+2. **다른 작업 열기**로 돌아간 뒤 최신 파일의 SHA-256을 다시 붙여 넣고 `review-project-older.json`을 선택하면 불일치 안내가 나옵니다. 같은 SHA-256으로 최신 JSON을 다시 선택하면 복구됩니다.
 3. `review-project-current.json`을 `wrong` 폴더에 복사하고 그 폴더의 세 파일을 함께 선택하면 원본 불일치가 표시됩니다. 원래 폴더에서 두 파일만 선택하면 누락 안내가 표시됩니다. 올바른 세 파일을 다시 선택해 복구를 확인합니다.
 
 ## English quick start
 
-Download the release asset `evisound-audio-review-0.1.0.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. To resume on another device, choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
+Download the release asset `evisound-audio-review-0.1.1.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. To resume on another device, paste the SHA-256 shown after the sender downloads the handoff JSON. Choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. A different project file is rejected before opening. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
