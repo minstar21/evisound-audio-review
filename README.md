@@ -2,9 +2,9 @@
 
 이미 받아쓴 긴 녹음에서 필요한 문장을 찾아 원음을 듣고 자막을 고칩니다. 다른 환경에 수정 내용과 확인 표시, 검토 위치를 넘길 수 있습니다. 표준 PCM16 WAV와 UTF-8 SRT는 브라우저에서 바로 엽니다.
 
-[정식 0.1.3 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.3/evisound-audio-review-0.1.3.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.3)
+[정식 0.1.4 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.4/evisound-audio-review-0.1.4.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.4)
 
-릴리스의 Assets에 있는 `evisound-audio-review-0.1.3.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
+릴리스의 Assets에 있는 `evisound-audio-review-0.1.4.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
 
 ## 처음 검토하기
 
@@ -37,6 +37,8 @@
 2. 보내는 사람은 인계 화면에 작업 ID와 회차를 입력한 뒤 JSON을 내려받습니다. **회차 확인 문구 복사**가 만든 한 줄과 인계 ZIP을 보냅니다.
 3. 받는 사람은 **미리 확인한 작업 ID**와 **미리 확인한 작업 회차**를 입력하고, 해시 입력란에 받은 **확인 문구 전체**를 붙여 넣습니다. 작업 ID나 회차가 다르면 파일 선택 전에 안내됩니다. ZIP은 빈 폴더에 풀고 그 안의 WAV·SRT·JSON을 선택합니다.
 
+4. 받은 상태를 확인할 때는 **이 작업·회차의 브라우저 저장본 이어 열기**를 끄세요. 같은 작업 ID·회차·JSON으로 이 기기에서 추가로 저장한 편집을 이어갈 때만 켭니다. 받은 상태에서 고친 내용을 따로 보관하려면 **작업 파일 받기**를 누릅니다.
+
 `REVIEW-B`의 8회차는 `REVIEW-A`의 8회차와 구분됩니다. 작업 ID는 영문·숫자·하이픈 3~32자로 구분하고, 같은 작업을 수정해 다시 보낼 때는 회차를 높이세요. 같은 작업 ID와 회차를 재사용하거나 동일한 이전 메시지에서 기대값도 가져오면 이전 파일을 구분하기 어렵습니다.
 
 **재전송받은 ZIP은 기존 인계 폴더에 덮어 풀지 마세요.** 새 폴더를 사용하면 이전 JSON이 같은 목록에 남는 일을 피할 수 있습니다.
@@ -53,7 +55,9 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\review-project-current.json"
 sha256sum review-project-current.json
 ```
 
-같은 브라우저에서 이어갈 때는 같은 HTML 경로에서 이전에 선택한 파일을 다시 엽니다. 브라우저 저장소와 별도로 작업 JSON을 보관하세요. 프리뷰 5를 사용했다면 새 폴더에 0.1.3 ZIP을 풀고 백업 JSON으로 복구할 수 있습니다.
+### 0.1.3에서 업데이트
+
+0.1.3에서 내려받은 작업 JSON을 0.1.4에서 그대로 열 수 있습니다. 0.1.3 브라우저에만 저장한 수정은 업데이트 전에 **같은 브라우저 프로필과 0.1.3 HTML 경로**에서 작업을 연 뒤 **작업 파일 받기**로 내려받으세요. 새 ZIP은 별도 폴더에 풀고 원본 WAV·SRT와 내려받은 JSON으로 이어갑니다. 이 작업을 팀에 다시 넘길 때는 새 회차의 확인 문구를 만드세요.
 
 ## 지원 범위
 
@@ -130,4 +134,4 @@ for name, revision in [("older", "March 12"), ("current", "March 21")]:
 
 ## English quick start
 
-Download the release asset `evisound-audio-review-0.1.3.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. Use **SHA-256 복사** to copy the checksum. If the app asks you to press Ctrl+C, copy the selected text that way. The suggested JSON filename includes the first 12 characters of its SHA-256. Share the named file and the full checksum. Paste the full checksum for basic handoffs. For a tracked handoff, agree on a work ID and round independently, enter both, and paste the sender’s complete confirmation line. Transfer the original SRT as a file so that its line endings stay the same. Choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. A different project file is rejected before opening. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
+Download the release asset `evisound-audio-review-0.1.4.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. Use **SHA-256 복사** to copy the checksum. If the app asks you to press Ctrl+C, copy the selected text that way. The suggested JSON filename includes the first 12 characters of its SHA-256. Share the named file and the full checksum. Paste the full checksum for basic handoffs. For a tracked handoff, agree on a work ID and round independently, enter both, and paste the sender’s complete confirmation line. A tracked handoff opens the received JSON as sent. Select the browser checkpoint option only to resume local edits for that work ID, round and JSON. Export any browser-only work from 0.1.3 before moving to the new folder. Transfer the original SRT as a file so that its line endings stay the same. Choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. A different project file is rejected before opening. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
