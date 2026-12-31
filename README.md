@@ -39,6 +39,11 @@
 
 4. 받은 상태를 확인할 때는 **이 작업·회차의 브라우저 저장본 이어 열기**를 끄세요. 같은 작업 ID·회차·JSON으로 이 기기에서 추가로 저장한 편집을 이어갈 때만 켭니다. 받은 상태에서 고친 내용을 따로 보관하려면 **작업 파일 받기**를 누릅니다.
 
+**0.1.4에서 주의할 점**
+
+- 보내는 쪽에서 문장·확인 표시·위치·ID·회차를 바꿔도 이전 다운로드의 확인 문구가 남습니다. 변경을 모두 마치고 인계용 JSON을 다시 받은 뒤 새 문구를 복사하세요.
+- 이어 열기를 켜도 이 기기에 일치하는 저장본이 없으면 받은 JSON만 열립니다. 복원 문구와 마지막으로 고친 문장을 모두 확인하세요. 해시 일치는 받은 파일에만 해당합니다.
+
 `REVIEW-B`의 8회차는 `REVIEW-A`의 8회차와 구분됩니다. 작업 ID는 영문·숫자·하이픈 3~32자로 구분하고, 같은 작업을 수정해 다시 보낼 때는 회차를 높이세요. 같은 작업 ID와 회차를 재사용하거나 동일한 이전 메시지에서 기대값도 가져오면 이전 파일을 구분하기 어렵습니다.
 
 **재전송받은 ZIP은 기존 인계 폴더에 덮어 풀지 마세요.** 새 폴더를 사용하면 이전 JSON이 같은 목록에 남는 일을 피할 수 있습니다.
@@ -57,7 +62,13 @@ sha256sum review-project-current.json
 
 ### 0.1.3에서 업데이트
 
-0.1.3에서 내려받은 작업 JSON을 0.1.4에서 그대로 열 수 있습니다. 0.1.3 브라우저에만 저장한 수정은 업데이트 전에 **같은 브라우저 프로필과 0.1.3 HTML 경로**에서 작업을 연 뒤 **작업 파일 받기**로 내려받으세요. 새 ZIP은 별도 폴더에 풀고 원본 WAV·SRT와 내려받은 JSON으로 이어갑니다. 이 작업을 팀에 다시 넘길 때는 새 회차의 확인 문구를 만드세요.
+이미 내려받은 0.1.3 작업 JSON은 0.1.4에서 그대로 열립니다. **브라우저에만 저장한 수정**은 0.1.3에서 먼저 파일로 꺼내야 합니다. 예전 폴더와 브라우저 데이터를 그대로 두세요.
+
+1. 저장할 때 쓴 브라우저 프로필로 **기존 경로의 0.1.3 `review.html`**을 엽니다.
+2. 처음 시작한 방식대로 여세요. 원본으로 시작했다면 **WAV와 SRT 열기**에서 그 두 파일을 고릅니다. JSON을 받아 시작했다면 **인계받은 작업 열기**에서 원본 두 개와 **처음 불러온 JSON**까지 세 파일을 고릅니다.
+3. “이 브라우저에 저장한 작업을 복원했습니다.”가 뜨는지 보고, 마지막에 고친 문장·수정 수·확인 수·선택 번호를 대조합니다. **같은 원본을 두 방식으로 열어 저장했다면 두 파일만 선택해도 이전 작업의 복원 문구가 뜰 수 있습니다.** 내용이 다르면 저장하거나 지우지 말고 1~2단계를 확인하세요. 0.1.3은 같은 원본과 같은 JSON으로 시작한 다른 회차를 분리하지 못합니다.
+4. **작업 파일 받기**로 새 JSON을 내려받습니다. 다운로드 목록에서 방금 받은 파일을 확인하고 원본 WAV·SRT와 함께 빈 폴더에 모으세요.
+5. 0.1.4 ZIP을 별도로 풀고 새 `review.html`을 엽니다. 이 개인 백업은 ID·회차·SHA-256 입력란을 비워 둔 채 **인계받은 작업 열기**에서 세 파일을 함께 고릅니다. 3단계의 문장과 숫자를 다시 확인한 뒤 팀에는 새 회차로 전달합니다.
 
 ## 지원 범위
 
@@ -134,4 +145,4 @@ for name, revision in [("older", "March 12"), ("current", "March 21")]:
 
 ## English quick start
 
-Download the release asset `evisound-audio-review-0.1.4.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. Use **SHA-256 복사** to copy the checksum. If the app asks you to press Ctrl+C, copy the selected text that way. The suggested JSON filename includes the first 12 characters of its SHA-256. Share the named file and the full checksum. Paste the full checksum for basic handoffs. For a tracked handoff, agree on a work ID and round independently, enter both, and paste the sender’s complete confirmation line. A tracked handoff opens the received JSON as sent. Select the browser checkpoint option only to resume local edits for that work ID, round and JSON. Export any browser-only work from 0.1.3 before moving to the new folder. Transfer the original SRT as a file so that its line endings stay the same. Choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. A different project file is rejected before opening. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
+Download the release asset `evisound-audio-review-0.1.4.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. Use **SHA-256 복사** to copy the checksum. If the app asks you to press Ctrl+C, copy the selected text that way. The suggested JSON filename includes the first 12 characters of its SHA-256. Share the named file and the full checksum. Paste the full checksum for basic handoffs. For a tracked handoff, agree on a work ID and round independently, enter both, and paste the sender’s complete confirmation line. A tracked handoff opens the received JSON as sent. Select the browser checkpoint option only to resume local edits for that work ID, round and JSON. Before upgrading, reopen the original 0.1.3 HTML in the same profile. If you started from a project, include the exact original JSON with the WAV and SRT. Opening only the pair may restore a different checkpoint. Check the last edited text, counts and selected cue. Download **작업 파일 받기** and open that JSON with both originals in a separate 0.1.4 folder. In 0.1.4, verify the local edit after resuming and generate a fresh handoff file and confirmation after any changes. Transfer the original SRT as a file so that its line endings stay the same. Choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. A different project file is rejected before opening. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
