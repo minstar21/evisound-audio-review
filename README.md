@@ -2,9 +2,9 @@
 
 이미 받아쓴 긴 녹음에서 필요한 문장을 찾아 원음을 듣고 자막을 고칩니다. 다른 환경에 수정 내용과 확인 표시, 검토 위치를 넘길 수 있습니다. 표준 PCM16 WAV와 UTF-8 SRT는 브라우저에서 바로 엽니다.
 
-[정식 0.1.2 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.2/evisound-audio-review-0.1.2.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.2)
+[정식 0.1.3 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.3/evisound-audio-review-0.1.3.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.3)
 
-릴리스의 Assets에 있는 `evisound-audio-review-0.1.2.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
+릴리스의 Assets에 있는 `evisound-audio-review-0.1.3.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
 
 ## 처음 검토하기
 
@@ -19,7 +19,7 @@
 
 1. 보낼 문장을 **구간에 반영**한 뒤 **다른 환경에 작업 넘기기 → 인계용 작업 JSON 받기**를 누릅니다. 인계 화면의 파일명과 다운로드 목록을 대조하세요. 예를 들어 `review-project-83c3004ebcff.json`처럼 SHA-256의 앞 12자가 붙어 변경된 작업을 구분할 수 있습니다. 파일 이름을 바꿔도 수신 확인에는 SHA-256 전체를 사용합니다.
 2. 인계 화면에서 **SHA-256 복사**를 누릅니다. `Ctrl+C`로 복사하라는 안내가 나오면 화면에서 선택된 해시를 `Ctrl+C`로 복사하세요. 해시 전체를 한 줄로 복사해 다운로드한 JSON, 원본 WAV, 처음 사용한 SRT와 함께 전달합니다. 파일 세 개를 새 폴더에 모아 그대로 보내세요. 파일을 하나씩 전달하기 어렵다면 폴더를 ZIP으로 묶어 보내고, 받는 사람은 압축을 풀어 세 파일을 고릅니다.
-3. 받는 사람은 앱 폴더의 `release/audio_review/review.html`을 엽니다. **보낸 사람이 알려 준 작업 JSON의 SHA-256 (선택)**에 전달받은 한 줄의 해시만 붙여 넣으세요. 파일명이나 설명 문구는 붙여 넣지 않습니다. **인계받은 작업 열기**에서 같은 폴더의 세 파일을 Ctrl로 함께 선택합니다.
+3. 받는 사람은 앱 폴더의 `release/audio_review/review.html`을 엽니다. **보낸 사람이 알려 준 작업 JSON의 SHA-256 (선택)**에 일반 인계는 작업 ID·회차를 비우고 해시 64자만 붙여 넣으세요. 작업 확인은 아래 절을 따릅니다. **인계받은 작업 열기**에서 같은 폴더의 세 파일을 Ctrl로 함께 선택합니다.
 4. 화면의 SHA-256 일치 안내를 확인합니다. 같은 브라우저에서 그 뒤에 저장한 수정도 복원했다면 화면에 함께 표시됩니다. 아래 복구 표를 사용하면 어떤 파일을 다시 받아야 하는지 확인할 수 있습니다.
 
 | 화면 또는 상황 | 복구 방법 |
@@ -31,13 +31,13 @@
 | 종류별로 하나씩 선택하라는 안내 | 예전 JSON과 새 JSON을 함께 선택했을 수 있습니다. 재전송받은 인계 ZIP을 빈 폴더에 풀고 그 폴더의 WAV·SRT·JSON만 선택합니다. |
 | 화면은 열렸는데 고친 문장이 예전 문장입니다. | 이전 ZIP과 그에 해당하는 이전 SHA-256을 함께 받았다면 그대로 열릴 수 있습니다. 보낸 사람에게 이번에 보낼 ZIP과 SHA-256을 한 메시지로 다시 요청합니다. 새로 바꾼 문장이 있다면 다른 작업을 열기 전에 별도 JSON으로 보관합니다. |
 
-### 이전 ZIP과 해시가 함께 들어온 경우
+### 같은 회차의 여러 작업 구분
 
-1. 받는 사람이 이번 회차를 보내는 사람과 **ZIP을 열기 전에 따로 확인**합니다. 예를 들어 이번 작업은 8회차라고 합의합니다.
-2. 보내는 사람은 ZIP과 별도로 `8회차 · 파일명 · SHA-256 전체`를 한 메시지로 보냅니다. 받는 사람은 메시지의 회차를 합의한 회차와 비교합니다. 7회차 메시지와 7회차 ZIP이 함께 도착하면 8회차 자료를 다시 요청합니다.
-3. 0.1.2에는 회차 입력란이 없습니다. 회차를 직접 확인한 뒤 해시 입력란에 SHA-256 **64자만** 붙여 넣고 세 파일을 엽니다. 내용을 바꿔 다시 보낼 때는 새 회차를 합의합니다.
+1. ZIP을 받기 전에 **작업 ID와 회차**를 따로 확인합니다. 예를 들어 이번 인계는 `REVIEW-A`의 8회차로 정합니다. 두 값은 ZIP 안의 메모에서 가져오지 않습니다.
+2. 보내는 사람은 인계 화면에 작업 ID와 회차를 입력한 뒤 JSON을 내려받습니다. **회차 확인 문구 복사**가 만든 한 줄과 인계 ZIP을 보냅니다.
+3. 받는 사람은 **미리 확인한 작업 ID**와 **미리 확인한 작업 회차**를 입력하고, 해시 입력란에 받은 **확인 문구 전체**를 붙여 넣습니다. 작업 ID나 회차가 다르면 파일 선택 전에 안내됩니다. ZIP은 빈 폴더에 풀고 그 안의 WAV·SRT·JSON을 선택합니다.
 
-ZIP에 동봉된 메모만으로 이번 회차를 정하면, 예전 ZIP과 그에 맞는 예전 해시를 함께 받을 때 구분할 수 없습니다.
+`REVIEW-B`의 8회차는 `REVIEW-A`의 8회차와 구분됩니다. 작업 ID는 영문·숫자·하이픈 3~32자로 구분하고, 같은 작업을 수정해 다시 보낼 때는 회차를 높이세요. 같은 작업 ID와 회차를 재사용하거나 동일한 이전 메시지에서 기대값도 가져오면 이전 파일을 구분하기 어렵습니다.
 
 **재전송받은 ZIP은 기존 인계 폴더에 덮어 풀지 마세요.** 새 폴더를 사용하면 이전 JSON이 같은 목록에 남는 일을 피할 수 있습니다.
 
@@ -53,7 +53,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\review-project-current.json"
 sha256sum review-project-current.json
 ```
 
-같은 브라우저에서 이어갈 때는 같은 HTML 경로에서 이전에 선택한 파일을 다시 엽니다. 브라우저 저장소와 별도로 작업 JSON을 보관하세요. 프리뷰 5를 사용했다면 새 폴더에 0.1.2 ZIP을 풀고 백업 JSON으로 복구할 수 있습니다.
+같은 브라우저에서 이어갈 때는 같은 HTML 경로에서 이전에 선택한 파일을 다시 엽니다. 브라우저 저장소와 별도로 작업 JSON을 보관하세요. 프리뷰 5를 사용했다면 새 폴더에 0.1.3 ZIP을 풀고 백업 JSON으로 복구할 수 있습니다.
 
 ## 지원 범위
 
@@ -124,6 +124,10 @@ for name, revision in [("older", "March 12"), ("current", "March 21")]:
 2. **다른 작업 열기**로 돌아간 뒤 최신 파일의 SHA-256을 다시 붙여 넣고 `review-project-older.json`을 선택하면 불일치 안내가 나옵니다. 같은 SHA-256으로 최신 JSON을 다시 선택하면 복구됩니다.
 3. `review-project-current.json`을 `wrong` 폴더에 복사하고 그 폴더의 세 파일을 함께 선택하면 원본 불일치가 표시됩니다. 원래 폴더에서 두 파일만 선택하면 누락 안내가 표시됩니다. 올바른 세 파일을 다시 선택해 복구를 확인합니다.
 
+## 사용 문의와 기여
+
+재현 가능한 오류는 저장소 Issues에 앱 버전, 운영체제와 브라우저, 다시 만드는 순서를 적어 주세요. 실제 원음·전사·작업 JSON을 공개 이슈에 올리지 마세요. 위의 무음 예제로 재현할 수 있습니다. 배포 ZIP의 HTML과 Python 원본을 Apache-2.0 조건으로 읽고 수정할 수 있습니다. 새 ZIP은 별도 폴더에 풀어 기존 파일을 보존한 채 검증하세요.
+
 ## English quick start
 
-Download the release asset `evisound-audio-review-0.1.2.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. Use **SHA-256 복사** to copy the checksum. If the app asks you to press Ctrl+C, copy the selected text that way. The suggested JSON filename includes the first 12 characters of its SHA-256. Share the named file and the full checksum. On the receiving device, paste only the full checksum before opening the files. Transfer the original SRT as a file so that its line endings stay the same. Choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. A different project file is rejected before opening. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
+Download the release asset `evisound-audio-review-0.1.3.zip` and extract it, then open `release/audio_review/review.html` in Edge or Chrome. Choose **WAV와 SRT 열기** and select your paired PCM16 WAV and UTF-8 SRT. Listen, edit, and use **구간에 반영** to apply. Save a project with **작업 파일 받기** or export subtitles with **수정본 SRT 받기**. Use **SHA-256 복사** to copy the checksum. If the app asks you to press Ctrl+C, copy the selected text that way. The suggested JSON filename includes the first 12 characters of its SHA-256. Share the named file and the full checksum. Paste the full checksum for basic handoffs. For a tracked handoff, agree on a work ID and round independently, enter both, and paste the sender’s complete confirmation line. Transfer the original SRT as a file so that its line endings stay the same. Choose **인계받은 작업 열기** and select the unchanged source WAV, SRT, and project JSON together. A different project file is rejected before opening. The UI is in Korean. The bundled README covers troubleshooting and optional Python commands.
