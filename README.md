@@ -2,11 +2,11 @@
 
 이미 받아쓴 긴 녹음에서 필요한 문장을 찾아 원음을 듣고 자막을 고칩니다. 다른 환경에 수정 내용과 확인 표시, 검토 위치를 넘길 수 있습니다. 표준 PCM16 WAV와 UTF-8 SRT는 브라우저에서 바로 엽니다.
 
-[정식 0.1.5 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.5/evisound-audio-review-0.1.5.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.5)
+[정식 0.1.6 ZIP 받기](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.6/evisound-audio-review-0.1.6.zip) · [릴리스와 SHA-256](https://github.com/minstar21/evisound-audio-review/releases/tag/v0.1.6)
 
-릴리스의 Assets에 있는 `evisound-audio-review-0.1.5.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
+릴리스의 Assets에 있는 `evisound-audio-review-0.1.6.zip`을 사용하세요. GitHub의 **Source code (zip)**에는 이 배포 파일이 들어 있지 않습니다. ZIP 안에 `README.md`, `LICENSE`, `release/audio_review/review.html`, `release/audio_review/review.py`가 있습니다.
 
-배포 ZIP의 SHA-256은 `19ac43206e9905557b3b15e8abf7444e708aeee2f650ad75330afafbcd1aed21`입니다. 인계할 때는 작업 JSON을 내려받아 화면에 표시되는 별도 해시를 사용하세요.
+배포 ZIP의 SHA-256은 `fefe3d26d5873b65013511f4a5fb2983ff0ee18d8079fd6786d1e76d5e928412`입니다. 인계할 때는 작업 JSON을 내려받아 화면에 표시되는 별도 해시를 사용하세요.
 
 ## 처음 검토하기
 
@@ -15,7 +15,14 @@
 3. 구간을 찾아 원음을 듣고 문장을 고친 뒤 **구간에 반영**을 누릅니다. 다 듣고 확인한 곳에 표시하면 **다음 미확인 구간**으로 넘어갈 수 있습니다.
 4. 나중에 이어서 검토할 때는 **이 브라우저에 작업 저장**, 별도 백업은 **작업 파일 받기**, 결과 자막은 **수정본 SRT 받기**를 누릅니다.
 
-## 인계 후 달라진 구간 확인
+## 직전 회차 변경 구간 다시 듣기
+
+1. **인계받은 작업 열기**에서 작업 ID와 이번 회차, 확인 문구를 입력하고 원본 WAV·SRT와 이번 작업 JSON을 고릅니다.
+2. 검색어를 비웁니다. **직전 회차 확인 문구**에 직전에 받은 문구 한 줄 전체를 붙여 넣고 **직전 작업 JSON과 비교**에서 해당 파일을 고릅니다. 예를 들어 4회차 작업을 열었으면 3회차 파일과 문구를 사용합니다.
+3. 목록에서 바뀐 문장·확인 표시와 원문으로 되돌린 구간을 선택해 원음을 듣습니다. **비교 끝내기**를 누르면 받은 뒤 내가 바꾼 곳을 따로 볼 수 있습니다.
+
+두 회차가 같은 원본을 써야 합니다. 다시 열 때 직전 작업 JSON과 문구가 필요합니다. 신뢰하는 경로로 문구를 받으세요. 비교는 두 스냅샷을 보여 주며 파일 병합이나 시각 재정렬은 지원 범위에서 제외합니다. 비교 중 받은 검토 기록에는 두 회차의 문장이 들어 있습니다.
+## 내가 받은 뒤 바꾼 구간 확인
 
 1. 원본 WAV·SRT와 받은 작업 JSON을 함께 엽니다. 문장 또는 확인 표시를 바꾼 다음 **받은 작업과 달라진 구간만**을 켭니다.
 2. 처음 받은 문장과 현재 문장을 비교하고 선택한 구간을 다시 들으세요. 이전 담당자의 수정을 원문으로 되돌렸을 때도 받은 상태와 다르면 목록에 남습니다. 검색어를 함께 쓰면 현재 문장에서 찾습니다.
@@ -51,7 +58,7 @@
 
 4. 받은 상태를 확인할 때는 **이 작업·회차의 브라우저 저장본 이어 열기**를 끄세요. 같은 작업 ID·회차·JSON으로 이 기기에서 추가로 저장한 편집을 이어갈 때만 켭니다. 받은 상태에서 고친 내용을 따로 보관하려면 **작업 파일 받기**를 누릅니다.
 
-**0.1.5에서 인계 파일을 다시 보낼 때**
+**0.1.6에서 인계 파일을 다시 보낼 때**
 
 - 문장 입력·확인 표시·선택 위치·작업 ID·회차가 바뀌면 화면에서 이전 확인 문구와 해시가 사라집니다. 클립보드와 이미 받은 파일은 남습니다. 마지막에 수정 내용을 반영하고 인계용 JSON을 다시 받은 뒤 새 문구를 복사하세요.
 - 이어 열기를 켰는데 일치하는 저장본이 없으면 받은 JSON만 열었다는 안내가 뜹니다. 예전 브라우저 프로필, HTML 경로, 작업 ID, 회차와 처음 받은 JSON을 확인하세요. 원래 저장본을 찾을 때까지 빈 작업으로 덮어쓰지 마세요.
@@ -74,17 +81,17 @@ sha256sum review-project-current.json
 
 ### 0.1.4에서 업데이트
 
-저장한 작업 JSON이 있으면 0.1.5의 **인계받은 작업 열기**에서 원본 두 개와 함께 엽니다. 브라우저에만 남은 수정은 먼저 기존 경로의 0.1.4를 같은 프로필로 열어 **작업 파일 받기**로 따로 보관하세요. 팀 인계 뒤 수정했다면 기존 ID·회차·확인 문구를 입력하고 **이 작업·회차의 브라우저 저장본 이어 열기**를 켠 뒤 처음 받은 세 파일을 고릅니다. 0.1.4에서는 저장본이 없어도 받은 파일만 열릴 수 있으므로 마지막 수정과 선택 번호를 확인하세요. 0.1.5는 별도 폴더에 풀고 두 버전의 작업이 일치할 때까지 이전 폴더를 유지하세요.
+저장한 작업 JSON이 있으면 0.1.6의 **인계받은 작업 열기**에서 원본 두 개와 함께 엽니다. 브라우저에만 남은 수정은 먼저 기존 경로의 0.1.4를 같은 프로필로 열어 **작업 파일 받기**로 따로 보관하세요. 팀 인계 뒤 수정했다면 기존 ID·회차·확인 문구를 입력하고 **이 작업·회차의 브라우저 저장본 이어 열기**를 켠 뒤 처음 받은 세 파일을 고릅니다. 0.1.4에서는 저장본이 없어도 받은 파일만 열릴 수 있으므로 마지막 수정과 선택 번호를 확인하세요. 0.1.6는 별도 폴더에 풀고 두 버전의 작업이 일치할 때까지 이전 폴더를 유지하세요.
 
 ### 0.1.3에서 업데이트
 
-이미 내려받은 0.1.3 작업 JSON은 0.1.5에서 그대로 열립니다. **브라우저에만 저장한 수정**은 0.1.3에서 먼저 파일로 꺼내야 합니다. 예전 폴더와 브라우저 데이터를 그대로 두세요.
+이미 내려받은 0.1.3 작업 JSON은 0.1.6에서 그대로 열립니다. **브라우저에만 저장한 수정**은 0.1.3에서 먼저 파일로 꺼내야 합니다. 예전 폴더와 브라우저 데이터를 그대로 두세요.
 
 1. 저장할 때 쓴 브라우저 프로필로 **기존 경로의 0.1.3 `review.html`**을 엽니다.
 2. 처음 시작한 방식대로 여세요. 원본으로 시작했다면 **WAV와 SRT 열기**에서 그 두 파일을 고릅니다. JSON을 받아 시작했다면 **인계받은 작업 열기**에서 원본 두 개와 **처음 불러온 JSON**까지 세 파일을 고릅니다.
 3. “이 브라우저에 저장한 작업을 복원했습니다.”가 뜨는지 보고, 마지막에 고친 문장·수정 수·확인 수·선택 번호를 대조합니다. **같은 원본을 두 방식으로 열어 저장했다면 두 파일만 선택해도 이전 작업의 복원 문구가 뜰 수 있습니다.** 내용이 다르면 저장하거나 지우지 말고 1~2단계를 확인하세요. 0.1.3은 같은 원본과 같은 JSON으로 시작한 다른 회차를 분리하지 못합니다.
 4. **작업 파일 받기**로 새 JSON을 내려받습니다. 다운로드 목록에서 방금 받은 파일을 확인하고 원본 WAV·SRT와 함께 빈 폴더에 모으세요.
-5. 0.1.5 ZIP을 별도로 풀고 새 `review.html`을 엽니다. 이 개인 백업은 ID·회차·SHA-256 입력란을 비워 둔 채 **인계받은 작업 열기**에서 세 파일을 함께 고릅니다. 3단계의 문장과 숫자를 다시 확인한 뒤 팀에는 새 회차로 전달합니다.
+5. 0.1.6 ZIP을 별도로 풀고 새 `review.html`을 엽니다. 이 개인 백업은 ID·회차·SHA-256 입력란을 비워 둔 채 **인계받은 작업 열기**에서 세 파일을 함께 고릅니다. 3단계의 문장과 숫자를 다시 확인한 뒤 팀에는 새 회차로 전달합니다.
 
 ## 지원 범위
 
@@ -161,8 +168,10 @@ for name, revision in [("older", "March 12"), ("current", "March 21")]:
 
 ## English quick start
 
-Extract [EviSound Audio Review 0.1.5](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.5/evisound-audio-review-0.1.5.zip) and open `release/audio_review/review.html` in Edge or Chrome. The UI is in Korean. Choose **WAV와 SRT 열기** to open PCM16 WAV and UTF-8 SRT together. Apply edits with **구간에 반영**. Download a project with **작업 파일 받기** or a subtitle file with **수정본 SRT 받기**.
+Extract [EviSound Audio Review 0.1.6](https://github.com/minstar21/evisound-audio-review/releases/download/v0.1.6/evisound-audio-review-0.1.6.zip) and open `release/audio_review/review.html` in Edge or Chrome. The UI is in Korean. Choose **WAV와 SRT 열기** to open PCM16 WAV and UTF-8 SRT together. Apply edits with **구간에 반영**. Download a project with **작업 파일 받기** or a subtitle file with **수정본 SRT 받기**.
 
 **Upgrade from 0.1.3 or 0.1.4.** Export browser-only work from the original HTML path and profile first. Reopen the same inputs, including the initial project JSON if used. For a tracked 0.1.4 handoff, enter the original ID, round and confirmation and choose local resume. Check the last edit, counts and selected cue. Download your project before moving to a separate folder. Open the new JSON with both originals using **인계받은 작업 열기**.
 
 **Team review.** Compare the job ID and round independently and paste the sender’s complete confirmation. Keep local resume off to inspect exactly what was sent. A warning appears if you request local edits and no matching checkpoint is found. Enable **받은 작업과 달라진 구간만** to see changes in text or review marks since receiving the JSON. After changes, download a fresh handoff file and copy the new confirmation. Previously copied text and downloaded files remain on your device.
+
+**Previous-round review.** Open the latest handoff with its agreed job ID and round. Paste the preceding confirmation into **직전 회차 확인 문구** and pick the matching JSON with **직전 작업 JSON과 비교**. The list contains differences between delivered snapshots, including reversions. Your current edits have a separate filter.
